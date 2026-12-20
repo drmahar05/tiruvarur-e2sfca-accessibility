@@ -260,3 +260,9 @@ if __name__ == "__main__":
         NETWORK_PATH,
         DISTRICT_FACILITIES_PATH,
         BUFFER_FACILITIES_PATH,
+                POPULATION_HEX_PATH,
+    )
+    results = analyze_spatial_inequality(results)
+    results.to_file(os.path.join(OUTPUT_DIR, "access_lisa_final.gpkg"), driver="GPKG")
+    generate_figures(results, OUTPUT_DIR)
+
